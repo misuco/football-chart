@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fussball Ereignis-Recorder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div id="score" class="score">0 : 0</div>
+      <div id="playtime" class="playtime">00:00</div>
+    </header>
+
+    <section class="team-setup">
+      <label>Heimmannschaft: <input id="teamA" value="Heim" /></label>
+      <label>Gastmannschaft: <input id="teamB" value="Gast" /></label>
+      <button id="saveTeams">Teams setzen</button>
+    </section>
+
+    <section class="controls">
+      <div class="global-controls">
+        <button id="startBtn">Spielstart</button>
+        <button id="pauseBtn">Unterbruch</button>
+        <button id="resumeBtn">Fortsetzung</button>
+        <button id="endBtn">Spielende</button>
+        <button id="undoBtn">Undo</button>
+        <button id="redoBtn">Redo</button>
+        <span id="saveStatus" class="save-status"></span>
+      </div>
+
+      <div class="team-controls">
+        <div class="team-col">
+          <h3 id="teamA-name">Heim</h3>
+          <button data-type="Tor" data-team="A" class="evt-btn">Tor</button>
+          <button data-type="Eigentor" data-team="A" class="evt-btn">Eigentor</button>
+          <button data-type="Gelbe Karte" data-team="A" class="evt-btn">Gelbe Karte</button>
+          <button data-type="Rote Karte" data-team="A" class="evt-btn">Rote Karte</button>
+        </div>
+        <div class="team-col">
+          <h3 id="teamB-name">Gast</h3>
+          <button data-type="Tor" data-team="B" class="evt-btn">Tor</button>
+          <button data-type="Eigentor" data-team="B" class="evt-btn">Eigentor</button>
+          <button data-type="Gelbe Karte" data-team="B" class="evt-btn">Gelbe Karte</button>
+          <button data-type="Rote Karte" data-team="B" class="evt-btn">Rote Karte</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="events">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Ereignis</th>
+            <th>Mannschaft</th>
+            <th>Effektive Zeit</th>
+            <th>Spielzeit (mm:ss)</th>
+          </tr>
+        </thead>
+        <tbody id="eventsBody">
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
